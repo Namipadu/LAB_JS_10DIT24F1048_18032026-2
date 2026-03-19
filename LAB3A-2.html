@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAVASCRIPT</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        .custom-theme {
+            background-color: #0056b3 !important;
+        }
+
+        .navbar {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .navbar-brand img {
+            width: 45px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        footer {
+            background-color: #0056b3 !important;
+            color: white;
+        }
+
+        body {
+            padding-bottom: 100px;
+        }
+
+        .dropdown-item:active {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="custom-theme shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container-fluid px-5">
+                <a class="navbar-brand d-flex align-items-center" href="index.html">
+                    <img src="logo.jpg" alt="Logo">
+                    <span style="font-size: 1.5rem; color: white; margin-left: 10px;">JAVASCRIPT</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="nav" style="font-size: 1.1rem;">
+                    <ul class="navbar-nav ms-auto d-flex gap-3">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">
+                                LAB 1A
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="LAB1A-1.html">LAB 1A-1</a></li>
+                                <li><a class="dropdown-item" href="LAB1A-2.html">LAB 1A-2</a></li>
+                                <li><a class="dropdown-item" href="LAB1A-3.html">LAB 1A-3</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="LAB3A-2.html">LAB 1B</a></li>
+                        <li class="nav-item"><a class="nav-link" href="LAB1C.html">LAB 1C</a> </li>
+                        <li class="nav-item"><a class="nav-link" href="LAB2A.html">LAB 2A</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">
+                                REPORT
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="Report_LAB1A-1.pdf" target="_blank">Report
+                                    LAB1A-1</a></li>
+                            <li><a class="dropdown-item" href="Report_LAB1A-2.pdf" target="_blank">Report
+                                    LAB1A-2</a></li>
+                            <li><a class="dropdown-item" href="Report_LAB2A.pdf" target="_blank">Report
+                                    LAB2A</a></li>
+                            <li><a class="dropdown-item" href="Report_LAB3A.pdf" target="_blank"> Report_LAB3A</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <main class="container mt-5">
+
+        <section class="text-center mb-5">
+            <h3>JAVASCRIPT LAB ACTIVITY</h3>
+            <h3>PREPARED BY: MUHAMMAD IMAN ADIB BIN MOHAMED FADHIL (10DIT24F1048)</h3>
+        </section>
+
+
+        <section class="mt-4">
+
+            <div class="card shadow">
+
+                <div class="card-body">
+
+                    <h4 class="mb-3">Marks Processing Lab</h4>
+
+                    <p class="text-muted">
+                        Enter marks separated by comma. PASS rule ≥ 50
+                    </p>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Marks</label>
+
+                        <input type="text" id="marks" class="form-control" placeholder="Example: 60,45,80,30">
+
+                    </div>
+
+                    <div class="d-flex gap-2 flex-wrap">
+
+                        <button id="btnDoWhile" class="btn btn-success">
+                            Total & Average (DO-WHILE)
+                        </button>
+
+                        <button id="btnFor" class="btn btn-primary">
+                            Count PASS / FAIL (FOR)
+                        </button>
+
+                        <button id="btnClear" class="btn btn-dark">
+                            Clear
+                        </button>
+
+                    </div>
+
+                    <hr>
+
+                    <div id="output" class="alert alert-secondary">
+                        Result will appear here
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="fixed-bottom text-center py-3">
+        <div class="container">
+            <p class="mb-0">
+                © 2026 WEB DESIGN TECHNOLOGY | PREPARED BY: MUHAMMAD IMAN ADIB BIN MOHAMED FADHIL (10DIT24F1048)
+            </p>
+        </div>
+    </footer>
+
+
+
+    <script>
+
+        console.log("Script connected");
+
+        const marksInput = document.getElementById("marks");
+        const btnDoWhile = document.getElementById("btnDoWhile");
+        const btnFor = document.getElementById("btnFor");
+        const btnClear = document.getElementById("btnClear");
+        const output = document.getElementById("output");
+
+
+
+        function getMarksArray() {
+
+            let text = marksInput.value;
+
+            let arr = text.split(",");
+
+            let numbers = arr.map(function (item) {
+
+                return Number(item.trim());
+
+            });
+
+            return numbers;
+
+        }
+
+
+
+        function processDoWhile() {
+
+            let marks = getMarksArray();
+
+            let total = 0;
+            let i = 0;
+
+            if (marks.length === 0) {
+                output.innerHTML = "No marks entered";
+                return;
+            }
+
+            do {
+
+                total = total + marks[i];
+                i++;
+
+            } while (i < marks.length);
+
+            let average = total / marks.length;
+
+            console.log("Total:", total);
+            console.log("Average:", average);
+
+            output.innerHTML =
+                "<b>Total:</b> " + total +
+                "<br><b>Average:</b> " + average.toFixed(2);
+
+        }
+
+
+
+        function processFor() {
+
+            let marks = getMarksArray();
+
+            let pass = 0;
+            let fail = 0;
+
+            for (let i = 0; i < marks.length; i++) {
+
+                let mark = marks[i];
+
+                if (mark >= 50) {
+
+                    pass++;
+                    console.log(mark, "PASS");
+
+                } else {
+
+                    fail++;
+                    console.log(mark, "FAIL");
+
+                }
+
+            }
+
+            output.innerHTML =
+                "<b>PASS:</b> " + pass +
+                "<br><b>FAIL:</b> " + fail;
+
+        }
+
+
+
+        function clearAll() {
+
+            marksInput.value = "";
+            output.innerHTML = "Result will appear here";
+
+        }
+
+
+
+        btnDoWhile.addEventListener("click", processDoWhile);
+        btnFor.addEventListener("click", processFor);
+        btnClear.addEventListener("click", clearAll);
+
+    </script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
